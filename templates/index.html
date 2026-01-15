@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}NetPocket | Catálogo de Productos{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>NetPocket 5G</h1>
+        <p>Internet portátil. Libertad sin límites.</p>
+        <p class="hero-subtitle">La revolucionaria solución de conectividad que cabe en tu bolsillo</p>
+        <a href="/product/netpocket-5g" class="btn btn-primary">Descubre el Producto</a>
+    </div>
+    <div class="hero-image">
+        <img src="{{ url_for('static', filename='NetPocket5g.jpeg') }}" alt="NetPocket 5G">
+    </div>
+</section>
+
+<!-- Catálogo de Productos -->
+<section class="catalog">
+    <div class="catalog-header">
+        <h2>Nuestros Productos</h2>
+        <p>Soluciones de conectividad innovadoras</p>
+    </div>
+    
+    <div class="products-grid">
+        {% for key, producto in productos.items() %}
+        <div class="product-card">
+            <div class="product-image-container">
+                <img src="{{ url_for('static', filename=producto.imagen) }}" alt="{{ producto.nombre }}" class="product-image">
+                <div class="product-overlay">
+                    <a href="/product/{{ producto.slug }}" class="btn btn-overlay">Ver Detalles</a>
+                </div>
+            </div>
+            <div class="product-info">
+                <h3>{{ producto.nombre }}</h3>
+                <p class="product-description">{{ producto.descripcion }}</p>
+                <div class="product-footer">
+                    <span class="price">{{ producto.precio }}</span>
+                    <a href="/product/{{ producto.slug }}" class="btn-link">→</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Características Destacadas -->
+<section class="features">
+    <div class="features-container">
+        <div class="feature-item">
+            <div class="feature-icon">📱</div>
+            <h3>Portátil</h3>
+            <p>Cabe en la palma de tu mano</p>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">⚡</div>
+            <h3>Ultra Rápido</h3>
+            <p>Velocidades 5G de alta potencia</p>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">🔋</div>
+            <h3>Larga Duración</h3>
+            <p>Batería de prolongada autonomía</p>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">🌐</div>
+            <h3>Múltiples Dispositivos</h3>
+            <p>Conecta varios aparatos al mismo tiempo</p>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta">
+    <div class="cta-content">
+        <h2>¿Listo para la libertad?</h2>
+        <p>Únete a miles de usuarios que ya disfrutan de conectividad sin límites</p>
+        <a href="/product/netpocket-5g" class="btn btn-primary btn-large">Comprar NetPocket 5G</a>
+    </div>
+</section>
+{% endblock %}

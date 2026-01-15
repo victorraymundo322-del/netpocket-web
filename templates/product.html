@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+
+{% block title %}{{ producto.nombre }} | NetPocket{% endblock %}
+
+{% block content %}
+<section class="product-detail">
+    <div class="product-detail-container">
+        <!-- Imagen del Producto -->
+        <div class="product-detail-image">
+            <img src="{{ url_for('static', filename=producto.imagen) }}" alt="{{ producto.nombre }}">
+        </div>
+
+        <!-- Información del Producto -->
+        <div class="product-detail-info">
+            <h1>{{ producto.nombre }}</h1>
+            
+            <div class="rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-text">(248 reviews)</span>
+            </div>
+
+            <div class="price-section">
+                <span class="price-large">{{ producto.precio }}</span>
+                <span class="price-note">Envío gratis en compras mayores a $50</span>
+            </div>
+
+            <!-- Opciones de Compra -->
+            <div class="purchase-options">
+                <div class="color-selector">
+                    <label>Color:</label>
+                    <div class="colors">
+                        <button class="color-btn" style="background-color: #000;" title="Negro"></button>
+                        <button class="color-btn" style="background-color: #C0C0C0;" title="Plata"></button>
+                        <button class="color-btn" style="background-color: #FFD700;" title="Oro"></button>
+                    </div>
+                </div>
+
+                <div class="quantity-selector">
+                    <label>Cantidad:</label>
+                    <div class="quantity-control">
+                        <button id="decrease">−</button>
+                        <input type="number" id="quantity" value="1" min="1">
+                        <button id="increase">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botones de Acción -->
+            <div class="action-buttons">
+                <button class="btn btn-primary btn-large">Agregar al Carrito</button>
+                <button class="btn btn-secondary btn-large">❤ Guardar</button>
+            </div>
+
+            <!-- Información Adicional -->
+            <div class="product-info-box">
+                <div class="info-item">
+                    <span class="info-icon">✓</span>
+                    <span>Garantía de 2 años</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">✓</span>
+                    <span>Devolución gratuita en 30 días</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">✓</span>
+                    <span>Soporte técnico 24/7</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Descripción Detallada -->
+    <section class="product-description-section">
+        <h2>Acerca de NetPocket 5G</h2>
+        <div class="description-content">
+            {% for paragraph in producto.descripcion.split('\n\n') %}
+                {% if paragraph.strip() %}
+                    <p>{{ paragraph.strip() }}</p>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Características Principales -->
+    <section class="characteristics">
+        <h2>Características Principales</h2>
+        <div class="characteristics-grid">
+            {% for caracteristica in producto.caracteristicas %}
+            <div class="characteristic-item">
+                <div class="characteristic-icon">✓</div>
+                <p>{{ caracteristica }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Especificaciones Técnicas -->
+    <section class="specifications">
+        <h2>Especificaciones Técnicas</h2>
+        <div class="specs-grid">
+            <div class="spec-item">
+                <h4>Conectividad</h4>
+                <p>5G, 4G LTE, 3G, WiFi 6</p>
+            </div>
+            <div class="spec-item">
+                <h4>Dimensiones</h4>
+                <p>85 × 65 × 18 mm</p>
+            </div>
+            <div class="spec-item">
+                <h4>Peso</h4>
+                <p>130 gramos</p>
+            </div>
+            <div class="spec-item">
+                <h4>Batería</h4>
+                <p>5000 mAh - Hasta 12 horas</p>
+            </div>
+            <div class="spec-item">
+                <h4>Dispositivos Conectados</h4>
+                <p>Hasta 32 dispositivos simultáneamente</p>
+            </div>
+            <div class="spec-item">
+                <h4>Velocidad Descarga</h4>
+                <p>Hasta 1.2 Gbps</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="reviews">
+        <h2>Opiniones de Clientes</h2>
+        <div class="reviews-container">
+            <div class="review-item">
+                <div class="review-header">
+                    <span class="reviewer-name">Juan Pérez</span>
+                    <span class="review-stars">★★★★★</span>
+                </div>
+                <p class="review-text">"Increíble producto. La velocidad es impresionante y el tamaño es perfecto para llevar a cualquier lado. Totalmente recomendado."</p>
+            </div>
+            <div class="review-item">
+                <div class="review-header">
+                    <span class="reviewer-name">María García</span>
+                    <span class="review-stars">★★★★★</span>
+                </div>
+                <p class="review-text">"Excelente calidad. La batería dura mucho más de lo esperado y la conexión es muy estable incluso en movimiento."</p>
+            </div>
+            <div class="review-item">
+                <div class="review-header">
+                    <span class="reviewer-name">Carlos López</span>
+                    <span class="review-stars">★★★★★</span>
+                </div>
+                <p class="review-text">"Lo mejor que he comprado este año. Perfecto para trabajar remotamente desde cualquier lugar. Un 10/10."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="product-cta">
+        <h2>NetPocket 5G - Be Free</h2>
+        <p>Conectividad sin límites. Libertad sin cables.</p>
+        <a href="/" class="btn btn-primary">Volver al Catálogo</a>
+    </section>
+</section>
+
+<script>
+    document.getElementById('increase').addEventListener('click', function() {
+        let qty = document.getElementById('quantity');
+        qty.value = parseInt(qty.value) + 1;
+    });
+
+    document.getElementById('decrease').addEventListener('click', function() {
+        let qty = document.getElementById('quantity');
+        if (parseInt(qty.value) > 1) {
+            qty.value = parseInt(qty.value) - 1;
+        }
+    });
+
+    document.querySelectorAll('.color-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('selected'));
+            this.classList.add('selected');
+        });
+    });
+
+    document.querySelector('.btn-primary').addEventListener('click', function() {
+        alert('✓ NetPocket 5G agregado al carrito');
+    });
+
+    document.querySelector('.btn-secondary').addEventListener('click', function() {
+        alert('❤ Producto guardado en favoritos');
+    });
+</script>
+{% endblock %}
